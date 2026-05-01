@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://dl5ol6row54wb"]
+
+[ext_resource type="Script" path="res://building.gd" id="1_4pjcf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4d6fu"]
+
+[node name="building" type="StaticBody3D"]
+script = ExtResource("1_4pjcf")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_4d6fu")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.16, 0, 0, 0, 1.8, 0, 0, 0, 4.86, -0.225, 5.15, -0.4)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.16, 0, 0, 0, -7.86805e-08, -4.86, 0, 1.8, -2.12437e-07, -0.225, 2.45, 1.9)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.16, 0, 0, 0, -2.91118e-07, -4.86, 0, 6.66, -2.12437e-07, 3.675, 2.45, 0.1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(4.16, 0, 0, 0, -7.86805e-08, -4.86, 0, 1.8, -2.12437e-07, -0.225, 2.45, -2.6)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(2.7, 0, 0, 0, 2, 0, 0, 0, 2.6, 0, 5, 0)
+operation = 2
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D"]
+transform = Transform3D(-2.14798e-07, 7, 0, -4.914, -3.0598e-07, 0, 0, 0, 5.46, 4, 3, 0)
+operation = 2
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.5, 5.5, 0)
+text = "TITULOW"
+font_size = 257

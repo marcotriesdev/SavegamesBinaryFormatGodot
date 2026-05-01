@@ -1,0 +1,562 @@
+[gd_scene load_steps=32 format=3 uid="uid://275yln4c7njt"]
+
+[ext_resource type="Resource" uid="uid://ca45noqewsyvp" path="res://addons/sphynx_motion_blur_toolkit/guertin/shader_stages/guertin_blur_stage.tres" id="1_op586"]
+[ext_resource type="Resource" uid="uid://cvb65hfs2lrxo" path="res://addons/sphynx_motion_blur_toolkit/guertin/shader_stages/guertin_neighbor_max_stage.tres" id="2_kkrle"]
+[ext_resource type="Resource" uid="uid://bidsfymvdyhek" path="res://addons/sphynx_motion_blur_toolkit/guertin/shader_stages/guertin_overlay_stage.tres" id="3_vily3"]
+[ext_resource type="Resource" uid="uid://c8ulad7utgrg7" path="res://addons/sphynx_motion_blur_toolkit/pre_blur_processing/shader_stages/pre_blur_processing_stage.tres" id="4_dwgqn"]
+[ext_resource type="Script" path="res://addons/sphynx_motion_blur_toolkit/guertin/guertin_motion_blur.gd" id="5_ifuth"]
+[ext_resource type="Resource" uid="uid://dipvwksvqb3dm" path="res://addons/sphynx_motion_blur_toolkit/guertin/shader_stages/guertin_tile_max_x_stage.tres" id="6_xpmgi"]
+[ext_resource type="Resource" uid="uid://bxfg45ubc2pv7" path="res://addons/sphynx_motion_blur_toolkit/guertin/shader_stages/guertin_tile_max_y_stage.tres" id="7_r7wmt"]
+[ext_resource type="Script" path="res://character_body_3d.gd" id="8_sokqq"]
+[ext_resource type="Resource" uid="uid://dw0r1gbmf1hrb" path="res://addons/sphynx_enhanced_compositor_toolkit/debug/shader_stages/debug_overlay_shader_stage.tres" id="8_uq0b1"]
+[ext_resource type="Script" path="res://camera_3d.gd" id="9_t4ibx"]
+[ext_resource type="Script" path="res://addons/sphynx_enhanced_compositor_toolkit/debug/post_process_debug.gd" id="9_ttygj"]
+[ext_resource type="PackedScene" uid="uid://db27modlpj847" path="res://prism.tscn" id="10_kttij"]
+[ext_resource type="AudioStream" uid="uid://roxcviqsmnau" path="res://sounds/blip.ogg" id="13_4jeji"]
+[ext_resource type="PackedScene" uid="uid://dl5ol6row54wb" path="res://building.tscn" id="14_asebr"]
+[ext_resource type="AudioStream" uid="uid://s77ly7vfeeyf" path="res://sounds/deposit.ogg" id="14_ksvgm"]
+[ext_resource type="PackedScene" uid="uid://b4rdi3orumw68" path="res://box.tscn" id="15_3lrqq"]
+[ext_resource type="AudioStream" uid="uid://br5kisxl3wqdx" path="res://sounds/withdraw.ogg" id="15_j8lwh"]
+[ext_resource type="AudioStream" uid="uid://dgxbta0o4olf1" path="res://sounds/nope.ogg" id="16_eqcwf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5vfph"]
+
+[sub_resource type="Sky" id="Sky_kg0ou"]
+sky_material = SubResource("ProceduralSkyMaterial_5vfph")
+
+[sub_resource type="Environment" id="Environment_pkxqt"]
+background_mode = 2
+sky = SubResource("Sky_kg0ou")
+ambient_light_source = 3
+ambient_light_energy = 0.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_00sv4"]
+dof_blur_far_distance = 8.13
+dof_blur_far_transition = 24.13
+dof_blur_near_enabled = true
+dof_blur_near_distance = 3.22
+dof_blur_near_transition = 3.95
+dof_blur_amount = 0.08
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_0mj5i"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = true
+needs_normal_roughness = false
+script = ExtResource("5_ifuth")
+blur_stage = ExtResource("1_op586")
+overlay_stage = ExtResource("3_vily3")
+tile_max_x_stage = ExtResource("6_xpmgi")
+tile_max_y_stage = ExtResource("7_r7wmt")
+neighbor_max_stage = ExtResource("2_kkrle")
+tile_size = 40
+samples = 8
+intensity = 0.601
+center_fade = 0.5
+framerate_independent = true
+uncapped_independence = false
+target_constant_framerate = 30.0
+use_custom_curve = false
+support_fsr2 = true
+pre_blur_processor_stage = ExtResource("4_dwgqn")
+camera_rotation_multiplier = 1.0
+camera_rotation_lower_threshold = 0.0
+camera_rotation_upper_threshold = 0.0
+camera_movement_multiplier = 1.0
+camera_movement_lower_threshold = 0.0
+camera_movement_upper_threshold = 0.0
+object_movement_multiplier = 1.0
+object_movement_lower_threshold = 0.0
+object_movement_upper_threshold = 0.0
+debug = true
+shader_stages/blur_stage = ExtResource("1_op586")
+shader_stages/overlay_stage = ExtResource("3_vily3")
+shader_stages/tile_max_x_stage = ExtResource("6_xpmgi")
+shader_stages/tile_max_y_stage = ExtResource("7_r7wmt")
+shader_stages/neighbor_max_stage = ExtResource("2_kkrle")
+shader_stages/pre_blur_processor_stage = ExtResource("4_dwgqn")
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_n0dqo"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("9_ttygj")
+overlay_stage = ExtResource("8_uq0b1")
+draw_debug = false
+debug_page = 0
+debug = true
+shader_stages/overlay_stage = ExtResource("8_uq0b1")
+
+[sub_resource type="Compositor" id="Compositor_85xnj"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_0mj5i"), SubResource("CompositorEffect_n0dqo")])
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbs8a"]
+albedo_color = Color(0.137255, 0.368627, 0.439216, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ujl2f"]
+material = SubResource("StandardMaterial3D_sbs8a")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_66twu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_glxr0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ys01m"]
+albedo_color = Color(0.317647, 1, 0.341176, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8otny"]
+material = SubResource("StandardMaterial3D_ys01m")
+
+[node name="world" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pkxqt")
+camera_attributes = SubResource("CameraAttributesPractical_00sv4")
+compositor = SubResource("Compositor_85xnj")
+
+[node name="piso" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="piso"]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
+mesh = SubResource("BoxMesh_ujl2f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="piso"]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
+shape = SubResource("BoxShape3D_66twu")
+
+[node name="player" type="CharacterBody3D" parent="." groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("8_sokqq")
+savedboxpath = NodePath("../box")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player"]
+shape = SubResource("BoxShape3D_glxr0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="player"]
+mesh = SubResource("BoxMesh_8otny")
+
+[node name="pole" type="Node3D" parent="player"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="player"]
+
+[node name="Timer" type="Timer" parent="player"]
+wait_time = 2.5
+one_shot = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.5, 4)
+fov = 90.0
+script = ExtResource("9_t4ibx")
+
+[node name="Node2D" type="Node2D" parent="Camera3D"]
+
+[node name="Label" type="Label" parent="Camera3D/Node2D"]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 96
+text = "score"
+
+[node name="Label2" type="Label" parent="Camera3D/Node2D"]
+unique_name_in_owner = true
+visible = false
+offset_left = 348.0
+offset_top = 5.0
+offset_right = 1011.0
+offset_bottom = 137.0
+theme_override_font_sizes/font_size = 25
+text = "status"
+
+[node name="panel" type="Panel" parent="Camera3D/Node2D"]
+unique_name_in_owner = true
+offset_left = 105.0
+offset_top = 409.0
+offset_right = 1086.0
+offset_bottom = 630.0
+
+[node name="prompt" type="Label" parent="Camera3D/Node2D/panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 33.0
+offset_top = 10.0
+offset_right = 957.0
+offset_bottom = 181.0
+theme_override_font_sizes/font_size = 45
+text = "texto muestra"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="deposit_button" type="Button" parent="Camera3D/Node2D/panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 76.0
+offset_top = 144.0
+offset_right = 300.0
+offset_bottom = 200.0
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 39
+text = "deposit"
+
+[node name="withdraw_button" type="Button" parent="Camera3D/Node2D/panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 704.0
+offset_top = 141.0
+offset_right = 928.0
+offset_bottom = 203.0
+theme_override_font_sizes/font_size = 39
+text = "withdraw"
+
+[node name="input_money" type="LineEdit" parent="Camera3D/Node2D/panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 384.0
+offset_top = 133.0
+offset_right = 596.0
+offset_bottom = 211.0
+theme_override_font_sizes/font_size = 51
+text = "prueba"
+
+[node name="close" type="Button" parent="Camera3D/Node2D/panel"]
+layout_mode = 0
+offset_left = 935.0
+offset_top = -19.0
+offset_right = 1006.0
+offset_bottom = 43.0
+
+[node name="clutter" type="Node3D" parent="."]
+
+[node name="prism" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 11.5)
+
+[node name="prism2" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 11.5)
+
+[node name="prism3" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 11.5)
+
+[node name="prism4" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.5, 11.5)
+
+[node name="prism5" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 15)
+
+[node name="prism6" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 15)
+
+[node name="prism7" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 15)
+
+[node name="prism8" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.5, 15)
+
+[node name="prism9" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 18.5)
+
+[node name="prism10" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 18.5)
+
+[node name="prism11" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 18.5)
+
+[node name="prism12" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.5, 18.5)
+
+[node name="prism13" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 22)
+
+[node name="prism14" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 22)
+
+[node name="prism15" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 22)
+
+[node name="prism16" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.5, 22)
+
+[node name="prism17" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 25)
+
+[node name="prism18" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 25)
+
+[node name="prism19" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 25)
+
+[node name="prism20" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.5, 25)
+
+[node name="prism21" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 28.5)
+
+[node name="prism22" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 28.5)
+
+[node name="prism23" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 28.5)
+
+[node name="prism24" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.5, 28.5)
+
+[node name="prism25" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 32)
+
+[node name="prism26" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 32)
+
+[node name="prism27" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 32)
+
+[node name="prism28" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.5, 32)
+
+[node name="prism29" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 35.5)
+
+[node name="prism30" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 35.5)
+
+[node name="prism31" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, 35.5)
+
+[node name="prism32" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.5, 35.5)
+
+[node name="prism33" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 11.5)
+
+[node name="prism34" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 11.5)
+
+[node name="prism35" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 11.5)
+
+[node name="prism36" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 11.5)
+
+[node name="prism37" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 15)
+
+[node name="prism38" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 15)
+
+[node name="prism39" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 15)
+
+[node name="prism40" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 15)
+
+[node name="prism41" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 18.5)
+
+[node name="prism42" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 18.5)
+
+[node name="prism43" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 18.5)
+
+[node name="prism44" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 18.5)
+
+[node name="prism45" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 22)
+
+[node name="prism46" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 22)
+
+[node name="prism47" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 22)
+
+[node name="prism48" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 22)
+
+[node name="prism49" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 25)
+
+[node name="prism50" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 25)
+
+[node name="prism51" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 25)
+
+[node name="prism52" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 25)
+
+[node name="prism53" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 28.5)
+
+[node name="prism54" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 28.5)
+
+[node name="prism55" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 28.5)
+
+[node name="prism56" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 28.5)
+
+[node name="prism57" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 32)
+
+[node name="prism58" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 32)
+
+[node name="prism59" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 32)
+
+[node name="prism60" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 32)
+
+[node name="prism61" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 35.5)
+
+[node name="prism62" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 35.5)
+
+[node name="prism63" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 35.5)
+
+[node name="prism64" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 35.5)
+
+[node name="prism65" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.5, 11.5)
+
+[node name="prism66" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.5, 11.5)
+
+[node name="prism67" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.5, 11.5)
+
+[node name="prism68" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.5, 11.5)
+
+[node name="prism69" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.5, 15)
+
+[node name="prism70" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.5, 15)
+
+[node name="prism71" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.5, 15)
+
+[node name="prism72" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.5, 15)
+
+[node name="prism73" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.5, 18.5)
+
+[node name="prism74" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.5, 18.5)
+
+[node name="prism75" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.5, 18.5)
+
+[node name="prism76" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.5, 18.5)
+
+[node name="prism77" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.5, 22)
+
+[node name="prism78" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.5, 22)
+
+[node name="prism79" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.5, 22)
+
+[node name="prism80" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.5, 22)
+
+[node name="prism81" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.5, 25)
+
+[node name="prism82" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.5, 25)
+
+[node name="prism83" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.5, 25)
+
+[node name="prism84" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.5, 25)
+
+[node name="prism85" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.5, 28.5)
+
+[node name="prism86" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.5, 28.5)
+
+[node name="prism87" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.5, 28.5)
+
+[node name="prism88" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.5, 28.5)
+
+[node name="prism89" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.5, 32)
+
+[node name="prism90" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.5, 32)
+
+[node name="prism91" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.5, 32)
+
+[node name="prism92" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.5, 32)
+
+[node name="prism93" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.5, 35.5)
+
+[node name="prism94" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.5, 35.5)
+
+[node name="prism95" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.5, 35.5)
+
+[node name="prism96" parent="clutter" instance=ExtResource("10_kttij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 0.5, 35.5)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.5, 0.866025, -2.98023e-08, 0.612373, 0.353553, 0.707107, 0.612372, 0.353553, -0.707107, 0, 16, -29)
+light_energy = 3.207
+shadow_enabled = true
+
+[node name="score_sound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("13_4jeji")
+
+[node name="deposit_sound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("14_ksvgm")
+
+[node name="withdraw_sound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("15_j8lwh")
+
+[node name="nope_sound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("16_eqcwf")
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="building" parent="Node3D" instance=ExtResource("14_asebr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, 0)
+titulo = "HOME"
+
+[node name="building2" parent="Node3D" instance=ExtResource("14_asebr")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 23.5, 0, -21.5)
+titulo = "SHOP"
+
+[node name="box" parent="." instance=ExtResource("15_3lrqq")]
+unique_name_in_owner = true
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 39.5, 0.5, 0)
+
+[connection signal="timeout" from="player/Timer" to="player" method="_on_timer_timeout"]
+[connection signal="button_down" from="Camera3D/Node2D/panel/deposit_button" to="player" method="_on_deposit_button_button_down"]
+[connection signal="button_down" from="Camera3D/Node2D/panel/withdraw_button" to="player" method="_on_withdraw_button_button_down"]
+[connection signal="button_down" from="Camera3D/Node2D/panel/close" to="player" method="_on_close_button_down"]

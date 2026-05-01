@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3 uid="uid://db27modlpj847"]
+
+[ext_resource type="Texture2D" uid="uid://dwbqy4qjk3pjf" path="res://new_noise_texture_2d.tres" id="1_n0dp1"]
+[ext_resource type="Script" path="res://prism.gd" id="1_wvr0b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7x0de"]
+albedo_color = Color(0.72549, 0.65098, 0.941176, 1)
+albedo_texture = ExtResource("1_n0dp1")
+roughness_texture = ExtResource("1_n0dp1")
+normal_enabled = true
+normal_texture = ExtResource("1_n0dp1")
+
+[sub_resource type="PrismMesh" id="PrismMesh_lbr8o"]
+material = SubResource("StandardMaterial3D_7x0de")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf4us"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b5qrs"]
+
+[node name="prism" type="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+script = ExtResource("1_wvr0b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.91, 0, 0, 0, 0.98, 0, 0, 0, 1.02, 0, 0, 0)
+mesh = SubResource("PrismMesh_lbr8o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_yf4us")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0.163366, 0)
+shape = SubResource("BoxShape3D_b5qrs")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
