@@ -222,7 +222,7 @@ offset_top = 133.0
 offset_right = 596.0
 offset_bottom = 211.0
 theme_override_font_sizes/font_size = 51
-text = "prueba"
+text = "0"
 
 [node name="close" type="Button" parent="Camera3D/Node2D/panel"]
 layout_mode = 0
@@ -230,6 +230,8 @@ offset_left = 935.0
 offset_top = -19.0
 offset_right = 1006.0
 offset_bottom = 43.0
+theme_override_font_sizes/font_size = 46
+text = "X"
 
 [node name="clutter" type="Node3D" parent="."]
 
